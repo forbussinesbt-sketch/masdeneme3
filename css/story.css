@@ -1,0 +1,238 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+background-color: #fdfbf7;
+color: #2c2c2c;
+font-family: 'Inter', sans-serif;
+overflow: hidden;
+touch-action: pan-y;
+}
+
+/* CONTAINER */
+.container {
+height: 100vh;
+overflow-y: scroll;
+scroll-snap-type: y mandatory;
+-webkit-overflow-scrolling: touch;
+}
+
+/* SECTION */
+section {
+position: relative; /* 🔥 KRİTİK */
+height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+scroll-snap-align: start;
+padding: 20px;
+}
+
+/* =========================
+MOOD SYSTEM (ÇALIŞAN)
+========================= */
+
+section::before {
+content: "";
+position: absolute;
+inset: 0;
+pointer-events: none;
+z-index: 1; /* 🔥 ARTIK GÖRÜNÜR */
+opacity: 0.3;
+transition: 0.6s ease;
+}
+
+/* aşk */
+.mood-love::before {
+background: linear-gradient(
+to bottom,
+rgba(255, 182, 193, 0.35),
+rgba(255, 240, 235, 0.15)
+);
+}
+
+/* üzüntü */
+.mood-sad::before {
+background: linear-gradient(
+to bottom,
+rgba(170, 200, 255, 0.35),
+rgba(235, 245, 255, 0.15)
+);
+}
+
+/* depresif */
+.mood-dark::before {
+background: linear-gradient(
+to bottom,
+rgba(120, 120, 120, 0.35),
+rgba(220, 220, 220, 0.15)
+);
+}
+
+/* nötr */
+.mood-neutral::before {
+background: transparent;
+}
+
+/* içerik üstte */
+.img-box,
+.txt-box {
+position: relative;
+z-index: 2;
+}
+
+/* IMAGE */
+.img-box {
+width: 85vw;
+max-width: 500px;
+aspect-ratio: 4/5;
+border-radius: 15px;
+overflow: hidden;
+opacity: 0;
+transform: scale(0.95);
+transition: 1.2s ease;
+box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+@media (min-width: 768px) {
+.img-box {
+aspect-ratio: 16/9;
+}
+}
+
+.active .img-box {
+opacity: 1;
+transform: scale(1);
+}
+
+.img-box img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+/* TEXT */
+.txt-box {
+max-width: 90%;
+width: 450px;
+margin-top: 25px;
+text-align: center;
+font-family: 'Playfair Display', serif;
+font-style: italic;
+line-height: 1.6;
+font-size: 1.05rem;
+opacity: 0;
+transform: translateY(20px);
+transition: 0.8s ease;
+}
+
+.active .txt-box {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* =========================
+ŞİFRE ALANI
+========================= */
+
+.lock-section {
+background: #fdfbf7;
+}
+
+.lock-box {
+text-align: center;
+max-width: 260px;
+width: 100%;
+}
+
+.lock-line {
+font-family: 'Playfair Display', serif;
+font-style: italic;
+font-size: 1rem;
+color: #444;
+margin-bottom: 30px;
+}
+
+.code-input {
+display: flex;
+justify-content: center;
+gap: 8px;
+}
+
+.code-box {
+width: 28px;
+height: 35px;
+border: none;
+border-bottom: 1px solid #bbb;
+text-align: center;
+font-size: 18px;
+background: transparent;
+outline: none;
+color: #2c2c2c;
+}
+
+.code-box:focus {
+border-color: #b59b7c;
+}
+
+.lock-error {
+margin-top: 15px;
+font-size: 0.8rem;
+color: #999;
+font-style: italic;
+}
+/* =========================
+   EXTENDED MOOD SYSTEM
+========================= */
+
+/* huzur → açık yeşil / krem */
+.mood-calm::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(180, 230, 200, 0.35),
+    rgba(240, 250, 245, 0.15)
+  );
+}
+
+/* umut → güneş sarısı / krem */
+.mood-hope::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 220, 150, 0.35),
+    rgba(255, 245, 220, 0.15)
+  );
+}
+
+/* hayal → mor / lavanta */
+.mood-dream::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(200, 180, 255, 0.35),
+    rgba(245, 240, 255, 0.15)
+  );
+}
+
+/* korku → koyu mavi / gri */
+.mood-fear::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(80, 100, 140, 0.35),
+    rgba(220, 225, 235, 0.15)
+  );
+}
+
+/* nostalji → sıcak kahve / krem */
+.mood-memory::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(200, 170, 130, 0.35),
+    rgba(245, 235, 220, 0.15)
+  );
+}
+body {
+  transition: background 1s ease;
+}

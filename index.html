@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masal Gibi</title>
+  
+  <!-- Fontlar -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- GİRİŞ EKRANI -->
+  <div id="intro" class="intro">
+    <div class="close" id="closeBtn">✕</div>
+    
+    <div class="intro-box">
+      <img src="assets/images/ovlog.png" class="intro-logo" alt="Logo">
+      
+      <p class="intro-text">
+        Mars ve Venüs'e,<br><br>
+        Sizden çokça yıl uzaktayken yazıyorum bu satırları.<br>
+        Bir gün kavuşmak dileği ile...
+      </p>
+
+      <span class="intro-note">(Kapatmak için boşluğa tıklayın)</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="logo-text">Masal Gibi</a>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK -->
+  <main class="container">
+
+    <!-- HİKAYE KARTI -->
+    <div class="story-card" onclick="goToStory(1)">
+      <div class="story-image">
+        <img src="assets/images/lohead.png" alt="Hikaye Görseli">
+      </div>
+
+      <div class="story-content">
+        <span class="story-tag">Bölüm I</span>
+        <h2>Gecenin Şarkısı</h2>
+        <p>
+          Yıldızların altında, sessizliğin sesini dinlediğimiz o anları hatırlıyor musun?
+          Masalsı bir yolculuğun ilk adımı...
+        </p>
+      </div>
+
+      <div class="divider"></div>
+    </div>
+
+    <!-- YAKINDA -->
+    <div class="story-card disabled">
+      <div class="story-image">
+        <img src="assets/images/lohead.png" alt="Yakında">
+      </div>
+
+      <div class="story-content">
+        <span class="story-tag">Yakında</span>
+        <h2>Yeni Bir Anlatı</h2>
+        <p>Bu sayfa henüz mürekkeple buluşmadı, çok yakında burada olacak.</p>
+      </div>
+
+      <div class="divider"></div>
+    </div>
+
+  </main>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
